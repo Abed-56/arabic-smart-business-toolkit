@@ -1,0 +1,1 @@
+{"name":"arabic-smart-business-toolkit","version":"0.1.0","description":"Dependency-free Arabic-first business utilities","type":"module","license":"MIT","exports":"./src/index.js","scripts":{"test":"node --test"},"engines":{"node":">=18"}}
