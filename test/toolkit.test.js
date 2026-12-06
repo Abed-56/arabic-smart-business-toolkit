@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeDigits, formatIQD, inventoryChange, isLowStock, loyaltyStatus, addPaidStamps, redeemReward, sessionCharge} from '../src/index.js';
+test('Arabic and Persian numerals',()=>assert.equal(normalizeDigits('٠١٢٣۴۵۶۷89'),'0123456789'));
+test('IQD formatting',()=>assert.match(formatIQD(15000,'en-IQ'),/15,000/));
+test('inventory adds and deducts',()=>{assert.equal(inventoryChange(5,-2),3);assert.equal(inventoryChange(5,4),9);});
+test('inventory rejects negative or invalid stock',()=>{assert.throws(()=>inventoryChange(1,-2));assert.throws(()=>inventoryChange(1,.5));});
+test('low stock threshold',()=>{assert.equal(isLowStock(5),true);assert.equal(isLowStock(6),false);});
+test('loyalty progress and multiple rewards',()=>assert.deepEqual(loyaltyStatus(19),{availableRewards:2,progress:3,threshold:8}));
+test('paid items and redemption',()=>{assert.equal(addPaidStamps(7,1),8);assert.equal(redeemReward(8),0);assert.equal(redeemReward(19),11);assert.throws(()=>redeemReward(7));});
+test('session minimum and rounding',()=>{assert.deepEqual(sessionCharge(10,6000),{billedMinutes:30,amount:3000});assert.deepEqual(sessionCharge(31,6000),{billedMinutes:45,amount:4500});});
+test('session invalid inputs',()=>{assert.throws(()=>sessionCharge(-1,6000));assert.throws(()=>sessionCharge(1,6000,{intervalMinutes:0}));});
